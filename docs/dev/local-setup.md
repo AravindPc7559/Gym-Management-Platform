@@ -23,6 +23,7 @@ Postgres 16 and Redis 7 run in Docker:
 ```bash
 pnpm services:up
 pnpm db:migrate
+pnpm db:seed
 ```
 
 | Service | URL |

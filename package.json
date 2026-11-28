@@ -18,6 +18,7 @@
     "db:generate": "pnpm --filter @gym/api prisma:generate",
     "db:migrate": "pnpm --filter @gym/api prisma:deploy",
     "db:migrate:dev": "pnpm --filter @gym/api prisma:migrate",
+    "db:seed": "pnpm --filter @gym/api prisma:seed",
     "build": "turbo build",
     "lint": "turbo lint",
     "typecheck": "turbo typecheck",

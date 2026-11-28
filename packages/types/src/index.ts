@@ -9,6 +9,23 @@ export const ROLES = [
 
 export type Role = (typeof ROLES)[number];
 
+export const ORGANISATION_ROLES = [
+  "gym_owner",
+  "gym_admin",
+  "trainer",
+  "member",
+] as const;
+
+export type OrganisationRole = (typeof ORGANISATION_ROLES)[number];
+
+export const ORGANISATION_MEMBERSHIP_STATUSES = [
+  "active",
+  "disabled",
+] as const;
+
+export type OrganisationMembershipStatus =
+  (typeof ORGANISATION_MEMBERSHIP_STATUSES)[number];
+
 export const ORGANISATION_STATUSES = [
   "active",
   "suspended",

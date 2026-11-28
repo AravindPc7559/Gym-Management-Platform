@@ -75,6 +75,8 @@ Per organisation a user has:
 
 ### 2.4 Request context
 
+See [tenancy.md](./tenancy.md) for tables and `x-organisation-id` / `x-branch-id`.
+
 Every authenticated request resolves:
 
 1. `userId`
