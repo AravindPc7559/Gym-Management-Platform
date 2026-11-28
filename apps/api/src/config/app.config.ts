@@ -13,8 +13,10 @@ const appConfig = (): AppConfig => ({
     .split(',')
     .map((origin) => origin.trim())
     .filter(Boolean),
-  databaseUrl: process.env.DATABASE_URL ?? '',
-  redisUrl: process.env.REDIS_URL ?? '',
+  databaseUrl:
+    process.env.DATABASE_URL ??
+    'postgresql://postgres:postgres@localhost:5432/gym?schema=public',
+  redisUrl: process.env.REDIS_URL ?? 'redis://localhost:6379',
 });
 
 export default appConfig;

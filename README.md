@@ -19,7 +19,10 @@ Package manager is **pnpm**. Task runner is **Turborepo**.
 
 ```bash
 pnpm install
-pnpm dev:api    # http://localhost:3001/health
+cp apps/api/.env.example apps/api/.env
+pnpm services:up
+pnpm db:migrate
+pnpm dev:api    # http://localhost:3001/health  and  /ready
 pnpm dev:web    # http://localhost:3000
 pnpm dev:mobile # Expo
 ```
@@ -29,7 +32,7 @@ pnpm dev:mobile # Expo
 | Item | Value |
 | --- | --- |
 | Linear project | [Gym Management Platform – V1](https://linear.app/aravindpc/project/gym-management-platform-v1-3b18ce3b0a69) |
-| Current tickets | ARA-66 done in-repo; ARA-67 workspace; ARA-68 Postgres/Redis next |
+| Current tickets | ARA-66–ARA-68 done in-repo; ARA-69 identity schema next |
 | Live Linear issues | ARA-66–ARA-125 (ignore ARA-5–ARA-64 duplicates) |
 | Target | 1 February 2027 |
 
@@ -38,8 +41,8 @@ pnpm dev:mobile # Expo
 - Web: Next.js
 - Android: Expo (React Native)
 - API: NestJS
-- Database: PostgreSQL + Prisma (ARA-68)
-- Redis for cache / queues (ARA-68)
+- Database: PostgreSQL + Prisma
+- Redis for cache / queues
 - Payments: Razorpay (member → gym)
 - Push: Firebase Cloud Messaging
 - Currency: INR, stored as integer paise

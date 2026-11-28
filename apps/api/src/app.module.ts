@@ -2,6 +2,7 @@ import { Module } from '@nestjs/common';
 import { CommonModule } from './common/common.module.js';
 import { AppConfigModule } from './config/config.module.js';
 import { DatabaseModule } from './database/prisma.module.js';
+import { RedisModule } from './database/redis.module.js';
 import { HealthModule } from './health/health.module.js';
 import { IntegrationsModule } from './integrations/integrations.module.js';
 import { JobsModule } from './jobs/jobs.module.js';
@@ -25,6 +26,7 @@ import { WorkoutsModule } from './modules/workouts/workouts.module.js';
     AppConfigModule,
     CommonModule,
     DatabaseModule,
+    RedisModule,
     HealthModule,
     AuthModule,
     UsersModule,

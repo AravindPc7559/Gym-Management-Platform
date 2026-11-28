@@ -6,13 +6,16 @@ NestJS modular monolith for the Gym Management Platform.
 pnpm --filter @gym/api dev
 ```
 
-Health check: http://localhost:3001/health
+Health: http://localhost:3001/health  
+Ready (Postgres + Redis): http://localhost:3001/ready
+
+Start local services first: `pnpm services:up && pnpm db:migrate`
 
 ```
 src/
 ├── common/           shared decorators, guards, filters, interceptors, utils
 ├── config/           env and app config
-├── database/         Prisma module
+├── database/         Prisma + Redis
 ├── modules/          domain bounded contexts
 ├── jobs/             scheduled work
 ├── integrations/     Razorpay, Firebase, …
