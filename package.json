@@ -1,0 +1,23 @@
+{
+  "name": "gym-management-platform",
+  "private": true,
+  "description": "Multi-tenant gym operations and fitness platform for Indian gyms",
+  "packageManager": "pnpm@10.23.0",
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=10.0.0"
+  },
+  "scripts": {
+    "dev": "turbo dev",
+    "dev:web": "turbo dev --filter=@gym/web",
+    "dev:api": "turbo dev --filter=@gym/api",
+    "dev:mobile": "turbo dev --filter=@gym/mobile",
+    "build": "turbo build",
+    "lint": "turbo lint",
+    "typecheck": "turbo typecheck",
+    "clean": "turbo clean && rm -rf node_modules"
+  },
+  "devDependencies": {
+    "turbo": "^2.6.1"
+  }
+}
