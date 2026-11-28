@@ -43,6 +43,13 @@ Stop with `pnpm services:down`. Logs: `pnpm services:logs`.
 
 Readiness (Postgres + Redis): http://localhost:3001/ready
 
+Auth (ARA-70) is under `/api/v1/auth`. Seed login:
+
+- email `seed@gym.local`
+- password `SeedPassw0rd!`
+
+Access tokens last 15 minutes. Refresh tokens rotate and are stored hashed.
+
 All apps:
 
 ```bash
@@ -70,7 +77,7 @@ packages/tsconfig     Shared TypeScript presets
 docker-compose.yml    Postgres + Redis
 ```
 
-`apps/api` is a modular monolith: `src/modules/*` are bounded contexts, `src/common` is cross-cutting, Prisma lives in `apps/api/prisma`.
+`apps/api` is a modular monolith: `src/modules/*` are bounded contexts, `src/common` is cross-cutting, Prisma lives in `apps/api/prisma`. Each domain module uses `constants/`, `types/`, `utils/`, `dto/`, `service/`, `repository/`, and `controller/` (plus `guards/` when needed). The Nest `*.module.ts` file stays at the module root.
 
 Do not put React DOM components in `packages/` for reuse in Expo. Web and native UI stay separate.
 

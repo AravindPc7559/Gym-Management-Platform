@@ -32,7 +32,7 @@ pnpm dev:mobile # Expo
 | Item | Value |
 | --- | --- |
 | Linear project | [Gym Management Platform – V1](https://linear.app/aravindpc/project/gym-management-platform-v1-3b18ce3b0a69) |
-| Current tickets | ARA-66–ARA-69 done in-repo; ARA-70 auth next |
+| Current tickets | ARA-66–ARA-70 done in-repo; ARA-71 RBAC next |
 | Live Linear issues | ARA-66–ARA-125 (ignore ARA-5–ARA-64 duplicates) |
 | Target | 1 February 2027 |
 

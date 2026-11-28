@@ -28,10 +28,10 @@ Members may set `home_branch_id` on the membership. Staff use `branch_assignment
 
 Every HTTP request gets a `RequestContext`:
 
-1. `userId` — from the session after ARA-70. Never from a client header.
+1. `userId` — from the JWT access token (`sub`). Never from a client header.
 2. `organisationId` — `x-organisation-id`
 3. `branchId` — `x-branch-id` when the action is branch-scoped
-4. `isPlatformSuperAdmin` — from the session
+4. `isPlatformSuperAdmin` — from the JWT access token
 
 Platform super admin calls have no gym context unless they act on a named organisation (create / suspend / reactivate).
 

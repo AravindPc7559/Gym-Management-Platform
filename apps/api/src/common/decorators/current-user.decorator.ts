@@ -1,9 +1,10 @@
 import { createParamDecorator, type ExecutionContext } from '@nestjs/common';
+import type { RequestWithContext } from '../request-context/request-context.interceptor.js';
 
-/** Request user is attached by auth guards in ARA-70. */
+/** JWT payload attached by JwtAuthGuard. */
 export const CurrentUser = createParamDecorator(
   (_data: unknown, context: ExecutionContext) => {
-    const request = context.switchToHttp().getRequest<{ user?: unknown }>();
+    const request = context.switchToHttp().getRequest<RequestWithContext>();
     return request.user;
   },
 );

@@ -1,15 +1,21 @@
+import { hash } from 'argon2';
 import { PrismaClient } from '@prisma/client';
 
 const prisma = new PrismaClient();
 
+/** Local-only seed password. Not used in production. */
+const SEED_PASSWORD = 'SeedPassw0rd!';
+
 async function main(): Promise<void> {
+  const passwordHash = await hash(SEED_PASSWORD);
   const user = await prisma.user.upsert({
     where: { email: 'seed@gym.local' },
-    update: {},
+    update: { passwordHash },
     create: {
       email: 'seed@gym.local',
       phone: '+919000000001',
       name: 'Seed User',
+      passwordHash,
     },
   });
 
@@ -117,7 +123,7 @@ async function main(): Promise<void> {
   });
 
   console.log(
-    `Seeded user ${user.id} as owner of ${ironTemple.slug} (${ownerMembership.role}) and trainer at ${peakFit.slug}.`,
+    `Seeded user ${user.id} (${user.email} / ${SEED_PASSWORD}) as owner of ${ironTemple.slug} (${ownerMembership.role}) and trainer at ${peakFit.slug}.`,
   );
 }
 

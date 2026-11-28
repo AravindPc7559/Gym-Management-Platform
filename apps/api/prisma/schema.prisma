@@ -32,19 +32,77 @@ enum OrganisationMembershipStatus {
   disabled
 }
 
+enum VerificationChannel {
+  email
+  phone
+}
+
 /// Global identity. Independent of gym memberships — one person can belong to many orgs.
 model User {
-  id                   String   @id @default(uuid())
-  email                String?  @unique
-  phone                String?  @unique
+  id                   String    @id @default(uuid())
+  email                String?   @unique
+  phone                String?   @unique
   name                 String
-  isPlatformSuperAdmin Boolean  @default(false) @map("is_platform_super_admin")
-  createdAt            DateTime @default(now()) @map("created_at")
-  updatedAt            DateTime @updatedAt @map("updated_at")
+  passwordHash         String?   @map("password_hash")
+  emailVerifiedAt      DateTime? @map("email_verified_at")
+  phoneVerifiedAt      DateTime? @map("phone_verified_at")
+  isPlatformSuperAdmin Boolean   @default(false) @map("is_platform_super_admin")
+  createdAt            DateTime  @default(now()) @map("created_at")
+  updatedAt            DateTime  @updatedAt @map("updated_at")
 
-  memberships OrganisationMembership[]
+  memberships           OrganisationMembership[]
+  refreshTokens         RefreshToken[]
+  verificationTokens    VerificationToken[]
+  passwordResetTokens   PasswordResetToken[]
 
   @@map("users")
+}
+
+/// Rotating refresh tokens. Only the SHA-256 hash is stored.
+model RefreshToken {
+  id                 String    @id @default(uuid())
+  userId             String    @map("user_id")
+  tokenHash          String    @unique @map("token_hash")
+  expiresAt          DateTime  @map("expires_at")
+  revokedAt          DateTime? @map("revoked_at")
+  replacedByTokenId  String?   @map("replaced_by_token_id")
+  createdAt          DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, revokedAt])
+  @@map("refresh_tokens")
+}
+
+/// Email/phone verification codes. Only the hash is stored.
+model VerificationToken {
+  id          String               @id @default(uuid())
+  userId      String               @map("user_id")
+  channel     VerificationChannel
+  tokenHash   String               @map("token_hash")
+  expiresAt   DateTime             @map("expires_at")
+  consumedAt  DateTime?            @map("consumed_at")
+  createdAt   DateTime             @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, channel])
+  @@map("verification_tokens")
+}
+
+/// Password reset tokens. Only the SHA-256 hash is stored.
+model PasswordResetToken {
+  id         String    @id @default(uuid())
+  userId     String    @map("user_id")
+  tokenHash  String    @unique @map("token_hash")
+  expiresAt  DateTime  @map("expires_at")
+  consumedAt DateTime? @map("consumed_at")
+  createdAt  DateTime  @default(now()) @map("created_at")
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@map("password_reset_tokens")
 }
 
 /// Gym company. Owns branches, members, plans, payments, and fitness data.
