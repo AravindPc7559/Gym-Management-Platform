@@ -50,6 +50,13 @@ Auth (ARA-70) is under `/api/v1/auth`. Seed login:
 
 Access tokens last 15 minutes. Refresh tokens rotate and are stored hashed.
 
+Gym-owned routes also need:
+
+- `x-organisation-id` — organisation the caller is acting in
+- `x-branch-id` — when the action is branch-scoped
+
+`GET /api/v1/access/context` returns the resolved role and allowed branches. Seed user is owner of `iron-temple` and trainer at `peak-fit`.
+
 All apps:
 
 ```bash

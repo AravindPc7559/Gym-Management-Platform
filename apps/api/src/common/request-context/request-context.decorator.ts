@@ -1,6 +1,6 @@
 import { createParamDecorator, type ExecutionContext } from '@nestjs/common';
 import { emptyRequestContext } from './resolve-request-context.js';
-import type { RequestWithContext } from './request-context.interceptor.js';
+import type { RequestWithContext } from './types/request-context.types.js';
 
 export const TenantContext = createParamDecorator(
   (_data: unknown, context: ExecutionContext) => {

@@ -35,4 +35,12 @@ Every HTTP request gets a `RequestContext`:
 
 Platform super admin calls have no gym context unless they act on a named organisation (create / suspend / reactivate).
 
-`RequestContextInterceptor` attaches this object. ARA-71 must still prove the caller belongs to that organisation/branch before reading or writing gym data.
+`RequestContextInterceptor` attaches this object. `AppGuard` runs JWT auth then `AccessGuard`, which proves membership:
+
+- Authenticated gym routes require `x-organisation-id`. Missing header → **403**.
+- The caller must have an **active** membership in that organisation. Unknown org or Gym B's id → **403**.
+- `x-branch-id`, when present, must be a branch the caller is allowed to use (owner: all org branches; admin/trainer: assignments; member: home branch). Otherwise **403**.
+- Organisation-owned records in another tenant → **404** (IDOR). In-org but insufficient role/branch → **403**.
+- `/auth/*` is `@SkipTenant()`. Platform-only routes use `@PlatformOnly()`. Role limits use `@Roles(...)`.
+
+`GET /api/v1/access/context` returns the proven membership for the current headers.

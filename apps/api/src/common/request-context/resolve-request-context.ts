@@ -3,38 +3,19 @@ import {
   ORGANISATION_ID_HEADER,
   type RequestContext,
 } from '@gym/api-contracts';
-
-const EMPTY_CONTEXT: RequestContext = {
-  userId: null,
-  organisationId: null,
-  branchId: null,
-  isPlatformSuperAdmin: false,
-};
-
-const readHeader = (
-  headers: Record<string, string | string[] | undefined>,
-  name: string,
-): string | null => {
-  const value = headers[name] ?? headers[name.toLowerCase()];
-  if (Array.isArray(value)) {
-    const first = value[0]?.trim();
-    return first ? first : null;
-  }
-
-  const trimmed = value?.trim();
-  return trimmed ? trimmed : null;
-};
+import { EMPTY_CONTEXT } from './types/request-context.types.js';
+import { readHeader } from './utils/read-header.js';
 
 /**
  * Resolves tenant scope for the current request.
  *
  * - `userId` and `isPlatformSuperAdmin` come from the session (ARA-70), never from headers.
  * - `organisationId` / `branchId` come from `x-organisation-id` / `x-branch-id`.
- * - Access checks against memberships happen in ARA-71.
+ * - AccessGuard proves membership and attaches `request.access`.
  */
 export const resolveRequestContext = (
   headers: Record<string, string | string[] | undefined>,
-  session: Pick<RequestContext, "userId" | "isPlatformSuperAdmin"> = {
+  session: Pick<RequestContext, 'userId' | 'isPlatformSuperAdmin'> = {
     userId: null,
     isPlatformSuperAdmin: false,
   },

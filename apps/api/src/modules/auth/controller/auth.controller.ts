@@ -7,6 +7,7 @@ import {
   Post,
 } from '@nestjs/common';
 import { Throttle } from '@nestjs/throttler';
+import { SkipTenant } from '../../../common/access/decorators/skip-tenant.decorator.js';
 import { CurrentUser } from '../../../common/decorators/current-user.decorator.js';
 import { Public } from '../../../common/decorators/public.decorator.js';
 import { AUTH_THROTTLE } from '../constants/auth.constants.js';
@@ -23,6 +24,7 @@ import {
 import { AuthService } from '../service/auth.service.js';
 import type { JwtAccessPayload } from '../types/auth.types.js';
 
+@SkipTenant()
 @Controller('auth')
 export class AuthController {
   constructor(private readonly auth: AuthService) {}

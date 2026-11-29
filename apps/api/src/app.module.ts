@@ -1,4 +1,5 @@
 import { Module } from '@nestjs/common';
+import { AccessModule } from './common/access/access.module.js';
 import { CommonModule } from './common/common.module.js';
 import { AppConfigModule } from './config/config.module.js';
 import { DatabaseModule } from './database/prisma.module.js';
@@ -29,6 +30,7 @@ import { WorkoutsModule } from './modules/workouts/workouts.module.js';
     RedisModule,
     HealthModule,
     AuthModule,
+    AccessModule,
     UsersModule,
     OrganisationsModule,
     BranchesModule,

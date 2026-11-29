@@ -1,5 +1,5 @@
 import { createParamDecorator, type ExecutionContext } from '@nestjs/common';
-import type { RequestWithContext } from '../request-context/request-context.interceptor.js';
+import type { RequestWithContext } from '../request-context/types/request-context.types.js';
 
 /** JWT payload attached by JwtAuthGuard. */
 export const CurrentUser = createParamDecorator(

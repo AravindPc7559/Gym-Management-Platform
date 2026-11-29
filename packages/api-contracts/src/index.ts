@@ -4,6 +4,7 @@ export const API_PREFIX = `/api/${API_VERSION}` as const;
 export const HEALTH_PATH = "/health" as const;
 export const READY_PATH = "/ready" as const;
 export const AUTH_PATH = `${API_PREFIX}/auth` as const;
+export const ACCESS_PATH = `${API_PREFIX}/access` as const;
 
 /** Active gym company for this request. Required for organisation-owned data. */
 export const ORGANISATION_ID_HEADER = "x-organisation-id" as const;
@@ -24,6 +25,16 @@ export type AuthTokens = {
   refreshToken: string;
   tokenType: "Bearer";
   expiresIn: string;
+};
+
+export type AccessContextResponse = {
+  userId: string;
+  organisationId: string;
+  membershipId: string;
+  role: "gym_owner" | "gym_admin" | "trainer" | "member";
+  branchId: string | null;
+  allowedBranchIds: string[];
+  isPlatformSuperAdmin: boolean;
 };
 
 export type AuthSessionUser = {

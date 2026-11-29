@@ -4,20 +4,9 @@ import {
   Injectable,
   type NestInterceptor,
 } from '@nestjs/common';
-import type { RequestContext } from '@gym/api-contracts';
-import type { Request } from 'express';
 import type { Observable } from 'rxjs';
 import { resolveRequestContext } from './resolve-request-context.js';
-
-export type RequestUser = {
-  sub: string;
-  isPlatformSuperAdmin: boolean;
-};
-
-export type RequestWithContext = Request & {
-  requestContext: RequestContext;
-  user?: RequestUser;
-};
+import type { RequestWithContext } from './types/request-context.types.js';
 
 @Injectable()
 export class RequestContextInterceptor implements NestInterceptor {

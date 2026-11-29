@@ -7,7 +7,7 @@ import {
 import { Reflector } from '@nestjs/core';
 import { JwtService } from '@nestjs/jwt';
 import { IS_PUBLIC_KEY } from '../../../common/decorators/public.decorator.js';
-import type { RequestWithContext } from '../../../common/request-context/request-context.interceptor.js';
+import type { RequestWithContext } from '../../../common/request-context/types/request-context.types.js';
 import {
   AUTHENTICATION_REQUIRED,
   INVALID_OR_EXPIRED_TOKEN,

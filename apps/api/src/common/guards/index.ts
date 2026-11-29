@@ -1,2 +1,2 @@
-/** Auth, RBAC, and tenant guards land here in ARA-70 and ARA-71. */
-export {};
+export { AccessGuard } from '../access/guards/access.guard.js';
+export { AppGuard } from '../access/guards/app.guard.js';
